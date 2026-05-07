@@ -1,0 +1,120 @@
+import React, { useState } from 'react';
+import { Calendar, TrendingUp, Home, GraduationCap, AlertTriangle, CheckCircle } from 'lucide-react';
+
+const LifeReportDashboard = () => {
+  const [activeYear, setActiveYear] = useState('2026');
+
+  const reportData = {
+    "2026": [
+      { month: "May", career: "Stable; Save for 2028", wife: "High Respect at School", son: "11th Grade Focus", property: "Maintain Pune", risk: "Low" },
+      { month: "Jun", career: "Jupiter Exalted; High Gains", wife: "Influence Expansion", son: "Advanced Bio Prep", property: "Extra Loan Payment", risk: "Low" },
+      { month: "Oct", career: "Eclipse; Low Vitality", wife: "Needs Rest", son: "Needs Motivation", property: "Legal/Taxes Check", risk: "High" },
+    ],
+    "2027": [
+      { month: "Jun", career: "Saturn Shift; Status Gain", wife: "Lead Teacher Role", son: "Topping School", property: "Golden Window", risk: "Low" },
+      { month: "Oct", career: "Low Energy; Break", wife: "Home Management", son: "Entrance Revision", property: "Care for Parents", risk: "Medium" },
+    ],
+    "2028": [
+      { month: "Apr", career: "THE SHIFT; High Outflow", wife: "Family Pivot", son: "College Admission", property: "RELOCATION", risk: "High" },
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
+      {/* Header */}
+      <header className="max-w-6xl mx-auto mb-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h1 className="text-3xl font-bold text-slate-800">Family Legacy Dashboard <span className="text-blue-600">2026-2036</span></h1>
+        <p className="text-slate-500 mt-2">Dubai-Pune Strategic Roadmap | Gemini-Capricorn-Cancer Alignment</p>
+      </header>
+
+      {/* Navigation Tabs */}
+      <div className="max-w-6xl mx-auto flex gap-4 mb-6 overflow-x-auto pb-2">
+        {['2026', '2027', '2028', '2029-36'].map(year => (
+          <button 
+            key={year}
+            onClick={() => setActiveYear(year)}
+            className={`px-6 py-2 rounded-full font-semibold transition ${activeYear === year ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'}`}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
+
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        {/* Main Interactive Table */}
+        <div className="lg:col-span-2 space-y-4">
+          {reportData[activeYear]?.map((item, index) => (
+            <div key={index} className={`p-5 rounded-xl border bg-white shadow-sm transition hover:shadow-md ${item.risk === 'High' ? 'border-l-4 border-l-red-500' : 'border-l-4 border-l-green-500'}`}>
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-lg font-bold text-slate-700">{item.month} {activeYear}</span>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold ${item.risk === 'High' ? 'bg-red-100 text-red-600' : 'bg-green-100 text-green-600'}`}>
+                  {item.risk} Risk
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="flex items-start gap-2">
+                  <TrendingUp size={16} className="text-blue-500 mt-1" />
+                  <p><strong>Career:</strong> {item.career}</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Home size={16} className="text-orange-500 mt-1" />
+                  <p><strong>Property:</strong> {item.property}</p>
+                </div>
+                <div className="flex items-start gap-2 border-t pt-2">
+                  <GraduationCap size={16} className="text-purple-500 mt-1" />
+                  <p><strong>Son:</strong> {item.son}</p>
+                </div>
+                <div className="flex items-start gap-2 border-t pt-2">
+                  <CheckCircle size={16} className="text-emerald-500 mt-1" />
+                  <p><strong>Wife:</strong> {item.wife}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Sidebar: Strategic Remedies & Debt Tracker */}
+        <div className="space-y-6">
+          <div className="bg-slate-800 text-white p-6 rounded-2xl shadow-lg">
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+              <AlertTriangle className="text-yellow-400" /> Critical Remedies
+            </h2>
+            <ul className="space-y-4 text-sm opacity-90">
+              <li>• <strong>Saturday:</strong> Donate oil in Dubai to ease Pune debt.</li>
+              <li>• <strong>Tuesday:</strong> Recite Rin Mochan for property loans.</li>
+              <li>• <strong>Thursday:</strong> Wife (Teacher) should wear yellow for Son's success.</li>
+            </ul>
+          </div>
+
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <h2 className="text-xl font-bold text-slate-800 mb-4">Debt Freedom Meter</h2>
+            <div className="space-y-4">
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span>Pune Property Loan</span>
+                  <span>75% Paid</span>
+                </div>
+                <div className="w-full bg-slate-100 h-2 rounded-full">
+                  <div className="bg-emerald-500 h-2 rounded-full w-[75%]"></div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-xs mb-1">
+                  <span>Dubai Property Loan</span>
+                  <span>40% Paid</span>
+                </div>
+                <div className="w-full bg-slate-100 h-2 rounded-full">
+                  <div className="bg-blue-500 h-2 rounded-full w-[40%]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+};
+
+export default LifeReportDashboard;
